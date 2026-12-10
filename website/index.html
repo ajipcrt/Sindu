@@ -213,6 +213,33 @@
     }
     .docs-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; list-style: none; margin-top: 10px; font-size: 14px; }
 
+    /* Gallery & Video Tour */
+    .media-section { background: #fff; border-top: 1px solid var(--border); }
+    .media-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 860px) { .media-grid { grid-template-columns: 1fr; } }
+    .video-frame {
+      background: #023E2B; border-radius: 22px; padding: 10px; border: 3px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(4, 108, 78, 0.18); max-width: 340px; margin: 0 auto;
+    }
+    .video-frame video { width: 100%; border-radius: 14px; display: block; background: #000; aspect-ratio: 9 / 16; object-fit: cover; }
+    .video-cap { color: #ECFDF5; font-size: 12.5px; padding: 10px 6px 4px; text-align: center; line-height: 1.45; }
+    .video-cap strong { color: #FDE68A; display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .photo-card {
+      background: var(--ivory); border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s ease;
+    }
+    .photo-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .photo-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .photo-card figcaption { padding: 9px 11px; font-size: 12px; font-weight: 700; color: var(--emerald-dark); }
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.86);
+      align-items: center; justify-content: center; padding: 20px; flex-direction: column; gap: 10px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 82vh; border-radius: 12px; border: 2px solid var(--gold); }
+    .lightbox p { color: #fff; font-size: 14px; font-weight: 600; text-align: center; }
+
     /* Family Trust Section (SENJATA UTAMA) */
     .family-section {
       background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
@@ -271,7 +298,7 @@
       <div class="nav-links">
         <a href="#gaji" class="link">Skema Gaji</a>
         <a href="#cek-syarat" class="link">Cek Syarat</a>
-        <a href="#alur" class="link">Alur Proses</a>
+        <a href="#galeri-lpk" class="link">Video &amp; Foto LPK</a>
         <a href="#untuk-keluarga" class="link">Untuk Keluarga</a>
         <a href="https://wa.me/6285189003087?text=Halo%20Kak%2C%20saya%20tertarik%20info%20kerja%20resmi%20ART%20luar%20negeri%20dari%20website%20Sindu%20Corporation" target="_blank" class="btn btn-wa btn-sm" onclick="trackWA('Navbar_CTA')">💬 Chat WA Gratis</a>
       </div>
@@ -570,6 +597,63 @@
     </div>
   </section>
 
+  <!-- 5B. GALERI FOTO ASLI & VIDEO TUR RESMI JIC WONOSOBO -->
+  <section id="galeri-lpk" class="media-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">📸 Dokumentasi Asli LPK Wonosobo</span>
+        <h2>Lihat Langsung Kantor, Asrama &amp; Kelas Pelatihan JIC Wonosobo</h2>
+        <p>Tonton video tur resmi 3 menit dari awal daftar sampai siap terbang dan lihat suasana asli pelatihan serta kebersamaan peserta — bisa langsung ditunjukkan ke suami &amp; orang tua.</p>
+      </div>
+
+      <div class="media-grid">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="./assets/tur-jic-poster.jpg">
+            <source src="./assets/tur-jic-wonosobo.mp4" type="video/mp4" />
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
+          <div class="video-cap">
+            <strong>🎬 Video Tur Resmi JIC Wonosobo</strong>
+            Dari datang bawa berkas, masuk asrama, belajar bahasa, interview, paspor &amp; visa, hingga siap terbang!
+          </div>
+        </div>
+
+        <div class="photo-grid">
+          <figure class="photo-card" onclick="openLightbox('./assets/gallery/lpk-peserta-resmi.jpg', 'Peserta CPMI Wanita di Balai &amp; Asrama Resmi LPK Wonosobo')">
+            <img src="./assets/gallery/lpk-peserta-resmi.jpg" alt="Peserta CPMI di Asrama LPK Wonosobo" loading="lazy" />
+            <figcaption>🏠 Suasana Balai &amp; Asrama Peserta (Gratis Full)</figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox('./assets/gallery/lpk-kelas-jic.jpg', 'Kelas Pembekalan Resmi Berseragam PT. Jafa Indo Corpora')">
+            <img src="./assets/gallery/lpk-kelas-jic.jpg" alt="Kelas Pelatihan PT Jafa Indo Corpora" loading="lazy" />
+            <figcaption>🎓 Kelas Pelatihan Resmi PT. Jafa Indo Corpora</figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox('./assets/gallery/lpk-kelas-bahasa.jpg', 'Pembekalan Bahasa &amp; Praktik Langsung Bersama Instruktur')">
+            <img src="./assets/gallery/lpk-kelas-bahasa.jpg" alt="Kelas Bahasa LPK Wonosobo" loading="lazy" />
+            <figcaption>🗣️ Pembekalan Bahasa &amp; Praktik Bersama Instruktur</figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox('./assets/gallery/lpk-seragam-putih.jpg', 'Peserta Berseragam Putih Siap Proses Interview &amp; UJK')">
+            <img src="./assets/gallery/lpk-seragam-putih.jpg" alt="Peserta Siap Interview" loading="lazy" />
+            <figcaption>✅ Peserta Siap Proses Interview &amp; Sertifikasi</figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox('./assets/gallery/lpk-asrama-hangat.jpg', 'Kebersamaan Hangat &amp; Kekeluargaan Peserta Selama di Asrama')">
+            <img src="./assets/gallery/lpk-asrama-hangat.jpg" alt="Kebersamaan Peserta di Asrama LPK" loading="lazy" />
+            <figcaption>💛 Suasana Kekeluargaan &amp; Aman di Asrama</figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox('./assets/gallery/lpk-manajemen-resmi.jpg', 'Silaturahmi Pimpinan PT. Jafa Indo Corpora &amp; Jajaran Mitra Resmi')">
+            <img src="./assets/gallery/lpk-manajemen-resmi.jpg" alt="Pimpinan PT Jafa Indo Corpora" loading="lazy" />
+            <figcaption>🤝 Jajaran Pimpinan PT. Jafa Indo Corpora &amp; Mitra Resmi</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal untuk Perbesar Foto -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="Preview Foto LPK" />
+    <p id="lbCap"></p>
+  </div>
+
   <!-- 6. SECTION KHUSUS KELUARGA (PEMECAH HAMBATAN #1: IZIN SUAMI / ORANG TUA) -->
   <section id="untuk-keluarga" class="family-section">
     <div class="container">
@@ -742,6 +826,15 @@
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'Lead', { content_name: negara, status: 'qualified' });
       }
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap + ' (ketuk di mana saja untuk menutup)';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
     }
 
     function shareToFamily() {
