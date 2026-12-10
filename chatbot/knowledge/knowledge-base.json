@@ -34,6 +34,8 @@
   "job_scope": {
     "position": "ART (Asisten Rumah Tangga / Domestic Worker / Caregiver / Babysitter)",
     "gender": "Khusus Perempuan (Wanita)",
+    "fastest_dispatch_countries": ["malaysia", "singapura", "hongkong"],
+    "fastest_dispatch_note": "Prioritas PANGGILAN TERCEPAT saat ini ada di Malaysia, Singapura, dan Hong Kong!",
     "process_fee": "GRATIS FULL — tidak ada biaya pendaftaran atau biaya di depan sama sekali",
     "training_duration": "Rata-rata 2 - 3 bulan di LPK Wonosobo",
     "lpk_facilities": "Asrama dan makan selama pelatihan di LPK GRATIS full",
@@ -64,34 +66,46 @@
     "malaysia": {
       "name": "Malaysia",
       "flag": "🇲🇾",
+      "is_fastest": true,
+      "badge": "⚡ PANGGILAN TERCEPAT • TANPA POTONGAN",
       "salary": "RM 1.800 / bulan",
+      "estimated_idr": "± Rp 6,5 – 7 juta / bulan (mengikuti kurs)",
       "deduction": "TANPA POTONGAN GAJI sama sekali",
       "loan_options": "Tidak ada skema pinjaman khusus (karena tanpa potongan gaji)",
-      "highlight": "Cocok untuk yang ingin langsung menerima gaji utuh tanpa potongan sejak bulan pertama."
+      "highlight": "Panggilan tercepat & langsung terima gaji utuh tanpa potongan sejak bulan pertama."
     },
     "singapura": {
       "name": "Singapura",
       "flag": "🇸🇬",
+      "is_fastest": true,
+      "badge": "⚡ PANGGILAN TERCEPAT • BONUS MAJIKAN",
       "salary": "Gaji pokok SGD 550 + bonus dari majikan SGD 84 (total SGD 634 / bulan)",
+      "estimated_idr": "± Rp 7,5 – 8 juta / bulan (mengikuti kurs)",
       "deduction": "Potongan 6 bulan x SGD 550 (bonus SGD 84 dari majikan tetap diterima sesuai ketentuan)",
       "loan_options": "Tidak tercantum opsi pinjaman uang saku di skema saat ini",
-      "highlight": "Dekat dengan Indonesia, gaji stabil + ada bonus dari majikan."
-    },
-    "taiwan": {
-      "name": "Taiwan",
-      "flag": "🇹🇼",
-      "salary": "NT$ 20.000 / bulan",
-      "deduction": "Pinjaman Rp 3 juta: potongan NT$ 13.271 x 5 bulan (masih terima sisa gaji bersih per bulan) | Pinjaman Rp 5 juta: potongan NT$ 14.669 x 5 bulan",
-      "loan_options": "Tersedia pinjaman Rp 3 juta atau Rp 5 juta (cair setelah dokumen lengkap, medical fit, dan stay di LPK)",
-      "highlight": "Gaji tinggi, selama masa potongan tetap menerima sisa gaji bersih setiap bulan, dan tersedia uang saku/pinjaman Rp 3-5 juta untuk keluarga."
+      "highlight": "Panggilan tercepat, jarak dekat Indonesia, gaji stabil + bonus dari majikan."
     },
     "hongkong": {
       "name": "Hong Kong",
       "flag": "🇭🇰",
+      "is_fastest": true,
+      "badge": "⚡ PANGGILAN TERCEPAT • GAJI TERTINGGI",
       "salary": "HKD 5.100 / bulan",
+      "estimated_idr": "± Rp 10 – 10,5 juta / bulan (mengikuti kurs)",
       "deduction": "Tanpa pinjaman: potongan HKD 2.939 x 4 bulan | Pinjaman Rp 3 juta: potongan HKD 3.529 x 4 bulan | Pinjaman Rp 5 juta: potongan HKD 3.892 x 4 bulan",
       "loan_options": "Bisa tanpa pinjaman, atau ambil pinjaman Rp 3 juta / Rp 5 juta (cair setelah dokumen lengkap, medical fit, dan stay di LPK)",
-      "highlight": "Gaji paling tinggi, masa potongan hanya 4 bulan, dan setiap bulan tetap menerima sisa gaji bersih."
+      "highlight": "Panggilan cepat dengan gaji tertinggi, masa potongan hanya 4 bulan & tiap bulan tetap terima sisa gaji bersih."
+    },
+    "taiwan": {
+      "name": "Taiwan",
+      "flag": "🇹🇼",
+      "is_fastest": false,
+      "badge": "OPSI PINJAMAN 3–5 JUTA",
+      "salary": "NT$ 20.000 / bulan",
+      "estimated_idr": "± Rp 9,8 – 10,2 juta / bulan (mengikuti kurs)",
+      "deduction": "Pinjaman Rp 3 juta: potongan NT$ 13.271 x 5 bulan (masih terima sisa gaji bersih per bulan) | Pinjaman Rp 5 juta: potongan NT$ 14.669 x 5 bulan",
+      "loan_options": "Tersedia pinjaman Rp 3 juta atau Rp 5 juta (cair setelah dokumen lengkap, medical fit, dan stay di LPK)",
+      "highlight": "Gaji tinggi, selama masa potongan tetap menerima sisa gaji bersih setiap bulan, dan tersedia uang saku/pinjaman Rp 3-5 juta untuk keluarga."
     }
   },
   "escalation_rules": {

@@ -73,6 +73,7 @@ export interface ExtractedUpdates {
 
 export interface BotReplyResult {
   reply: string;
+  bubbles: string[];
   lead: LeadRecord;
   extraMessages?: string[];
 }
