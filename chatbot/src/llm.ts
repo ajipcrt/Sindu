@@ -264,7 +264,7 @@ function runOfflineFallback(lead: LeadRecord, latestUserText: string): LLMResult
     updates.intent = 'greeting';
     return pack([
       `Halo Kak, salam kenal ya! 😊 Saya Sindy dari *Sindu Corporation*, mitra resmi *PT. Jafa Indo Corpora Cabang Wonosobo* (Juara 1 P3MI Terbaik Kemnaker RI 2023) ✨`,
-      `Betul Kak, program kerja resmi ART luar negeri khusus perempuan ini *100% GRATIS tanpa biaya di awal* (asrama & makan di LPK juga gratis!). Saat ini *⚡ PANGGILAN TERCEPAT* lagi kenceng di *🇲🇾 Malaysia* (tanpa potongan), *🇸🇬 Singapura*, dan *🇭🇰 Hong Kong* nih Kak!`,
+      `Betul Kak, program kerja resmi ART luar negeri khusus perempuan ini *100% GRATIS tanpa biaya di awal* (asrama & makan di LPK juga gratis!). Saat ini *⚡ PANGGILAN TERCEPAT* ada di *🇲🇾 Malaysia* (tanpa potongan) dan *🇸🇬 Singapura* (plus bonus majikan) — tersedia juga *🇭🇰 Hong Kong* & *🇹🇼 Taiwan*!`,
       `Boleh tahu dulu Kak, paling tertarik ke negara mana dan sekarang domisili di kota mana? 🥰🙏`,
     ]);
   }
@@ -292,8 +292,8 @@ function runOfflineFallback(lead: LeadRecord, latestUserText: string): LLMResult
     }
 
     return pack([
-      `Siap Kak! Ini rincian gaji resmi 4 negara tujuan kita (semua *GRATIS tanpa biaya di awal* ✨):\n\n⚡ *PANGGILAN TERCEPAT SAAT INI:*\n• 🇲🇾 *Malaysia*: RM 1.800/bln (±6,5–7 jt) — *TANPA POTONGAN!* 🔥\n• 🇸🇬 *Singapura*: SGD 550 + bonus majikan SGD 84 (±7,5–8 jt) — potong 6×550\n• 🇭🇰 *Hong Kong*: HKD 5.100/bln (±10–10,5 jt) — potong 4 bln saja, bisa tanpa pinjaman atau pinjaman 3–5 jt\n\n🌏 *Tersedia Juga:*\n• 🇹🇼 *Taiwan*: NT$ 20.000/bln (±9,8–10,2 jt) — tersedia pinjaman 3–5 jt, potong 5 bln\n\n💡 *Catatan:* Pinjaman Rp 3–5 jt cair setelah berkas lengkap, medical FIT, & sudah stay di LPK ya Kak.`,
-      `Dari pilihan di atas (terutama yang panggilan tercepat 🇲🇾🇸🇬🇭🇰), Kakak paling sreg yang mana dan domisili sekarang di mana? 😊`,
+      `Siap Kak! Ini rincian gaji resmi 4 negara tujuan kita (semua *GRATIS tanpa biaya di awal* ✨):\n\n⚡ *PANGGILAN TERCEPAT SAAT INI:*\n• 🇲🇾 *Malaysia*: RM 1.800/bln (±6,5–7 jt) — *TANPA POTONGAN!* 🔥\n• 🇸🇬 *Singapura*: SGD 550 + bonus majikan SGD 84 (±7,5–8 jt) — potong 6×550\n\n🏆 *GAJI TINGGI & OPSI PINJAMAN 3–5 JUTA:*\n• 🇭🇰 *Hong Kong*: HKD 5.100/bln (±10–10,5 jt) — potong 4 bln saja, bisa tanpa pinjaman atau pinjaman 3–5 jt\n• 🇹🇼 *Taiwan*: NT$ 20.000/bln (±9,8–10,2 jt) — tersedia pinjaman 3–5 jt, potong 5 bln\n\n💡 *Catatan:* Pinjaman Rp 3–5 jt cair setelah berkas lengkap, medical FIT, & sudah stay di LPK ya Kak.`,
+      `Dari pilihan di atas (panggilan tercepat 🇲🇾🇸🇬 atau gaji tinggi 🇭🇰🇹🇼), Kakak paling sreg yang mana dan domisili sekarang di mana? 😊`,
     ]);
   }
 

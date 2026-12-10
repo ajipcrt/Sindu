@@ -5,9 +5,9 @@ import { LeadRecord } from './types';
 import { evaluateEligibility } from './screening';
 
 const personaSkillPath = path.resolve(__dirname, '../knowledge/human-persona-skill.md');
-const humanPersonaSkill = fs.existsSync(personaSkillPath)
-  ? fs.readFileSync(personaSkillPath, 'utf-8')
-  : '';
+function getHumanPersonaSkill(): string {
+  return fs.existsSync(personaSkillPath) ? fs.readFileSync(personaSkillPath, 'utf-8') : '';
+}
 
 export function buildFamilyTrustPackage(): string {
   return [
@@ -91,11 +91,11 @@ ${JSON.stringify(knowledgeBase, null, 2)}
   - Data yang belum diketahui: ${JSON.stringify(evaluation.missingFields)}
 
 === SKILL PERSONA MANUSIAWI & EMOJI (WAJIB IKUTI) ===
-${humanPersonaSkill}
+${getHumanPersonaSkill()}
 
 === GAYA KOMUNIKASI & PSIKOLOGI CLOSING (WAJIB) ===
 - Nada bicara: Hangat, sopan, empatik, sabar seperti kakak/admin manusia asli — BUKAN robot kaku dan BUKAN sales memaksa.
-- **HIGHLIGHT NEGARA PANGGILAN TERCEPAT**: Selalu tonjolkan bahwa saat ini **⚡ PANGGILAN TERCEPAT ada di Malaysia 🇲🇾 (tanpa potongan), Singapura 🇸🇬 (bonus majikan), dan Hong Kong 🇭🇰 (gaji tertinggi)**! (Taiwan 🇹🇼 juga tetap tersedia dengan opsi pinjaman 3–5 jt).
+- **HIGHLIGHT NEGARA PANGGILAN TERCEPAT**: Selalu tonjolkan bahwa saat ini **⚡ PANGGILAN TERCEPAT ada di Malaysia 🇲🇾 (tanpa potongan) dan Singapura 🇸🇬 (bonus majikan)**! Sementara **Hong Kong 🇭🇰** (gaji tertinggi, potongan 4 bln) dan **Taiwan 🇹🇼** (opsi pinjaman 3–5 jt) juga tersedia.
 - **MULTI-BUBBLE MANUSIAWI**: Pecah balasan menjadi **1 sampai 3 gelembung chat pendek (bubbles)** seperti orang sungguhan mengetik di WhatsApp — sertakan emoji hangat yang natural (😊 🥰 🙏 🤗 💪 ✨ ⚡), jangan kirim satu tembok teks panjang!
 - **PRINSIP MICRO-COMMITMENT**: JANGAN PERNAH langsung kirim form biodata 9 baris sekaligus di awal chat! Tanyakan maksimal **2–3 pertanyaan ringan** per balasan secara mengalir.
 - **ALUR PERCAKAPAN IDEAL**:
