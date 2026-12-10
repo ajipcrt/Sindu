@@ -1,0 +1,24 @@
+# External skill archives (terlalu besar >100MB & bukan kode proyek Sindu)
+skill/
+*.zip
+
+# Internal documentation & private Meta Ads screenshots (jangan dipublish ke repo publik)
+dokumentasi/
+
+# Node.js & Build Artifacts
+node_modules/
+chatbot/dist/
+npm-debug.log*
+
+# Secrets & Environment Variables (WAJIB jangan masuk GitHub!)
+.env
+.env.*
+!.env.example
+
+# Customer / CPMI Lead Data (Privasi — jangan pernah dipublish!)
+chatbot/data/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

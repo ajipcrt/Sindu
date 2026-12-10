@@ -1,0 +1,108 @@
+{
+  "brand": {
+    "name": "Sindu Corporation",
+    "role": "Mitra / Sponsor Rekrutmen Resmi PT. Jafa Indo Corpora Cabang Wonosobo",
+    "wa_admin": "0851-8900-3087",
+    "landing_page_url": "https://sinducorporation.com",
+    "family_trust_page_url": "https://sinducorporation.com/#untuk-keluarga"
+  },
+  "parent_company": {
+    "name": "PT. Jafa Indo Corpora (JIC)",
+    "training_center": "LPKS Bintang Indo Corpora / LPK PT. Jafa Indo Corpora Cabang Wonosobo",
+    "established_year": 1998,
+    "status": "Aktif resmi terdaftar di SISKOP2MI / BP2MI (KemenP2MI) & Kementerian Ketenagakerjaan RI",
+    "award": "Penerima Indonesian Migrant Worker Award 2023 — P3MI Terbaik 1 (Best Indonesian Manpower Agency in 2023) dari Menteri Ketenagakerjaan RI",
+    "track_record": {
+      "pmi_dispatched": "88.498+ Pekerja Migran Indonesia telah diberangkatkan",
+      "partner_agencies": "258+ agensi mitra di luar negeri",
+      "branch_offices": "18-20+ kantor cabang di Indonesia",
+      "training_centers": "6+ Training Centre resmi"
+    },
+    "certifications": [
+      "Kementerian Ketenagakerjaan Republik Indonesia (Kemnaker RI)",
+      "BP2MI / KemenP2MI (SISKOP2MI Aktif)",
+      "ISO 9001 Quality Approved",
+      "ASPATKI",
+      "BPJS Ketenagakerjaan",
+      "Mitra Perbankan Resmi BNI"
+    ],
+    "head_office": "Jl. Pahlawan, Gg. Bogowonto No. 4, Mertokondo, Kutosari, Kebumen, Jawa Tengah 54311",
+    "head_office_phone": "(0287) 387 8142",
+    "wonosobo_branch_address": "[ISI ALAMAT LENGKAP CABANG WONOSOBO DI SINI]",
+    "official_website": "https://jafaindocorpora.com/"
+  },
+  "job_scope": {
+    "position": "ART (Asisten Rumah Tangga / Domestic Worker / Caregiver / Babysitter)",
+    "gender": "Khusus Perempuan (Wanita)",
+    "process_fee": "GRATIS FULL — tidak ada biaya pendaftaran atau biaya di depan sama sekali",
+    "training_duration": "Rata-rata 2 - 3 bulan di LPK Wonosobo",
+    "lpk_facilities": "Asrama dan makan selama pelatihan di LPK GRATIS full",
+    "pickup_service": "Layanan penjemputan GRATIS saat sudah tiba di Wonosobo",
+    "outside_java_policy": "Untuk calon CPMI dari Luar Jawa: lakukan MCU di daerah asal dan bawa 7 berkas lengkap ke Wonosobo. Biaya MCU dan ongkos transport ke Wonosobo DIGANTI ketika sudah sampai di LPK Wonosobo.",
+    "java_policy": "Untuk calon CPMI dari Jawa: lengkapi 7 berkas, datang ke Wonosobo (ada layanan jemput gratis saat tiba di Wonosobo) untuk proses masuk LPK.",
+    "loan_disbursement_rule": "Pinjaman / uang saku (Rp 3 juta atau Rp 5 juta sesuai negara) cair SETELAH dokumen lengkap, hasil medical FIT, dan sudah stay (masuk) di LPK."
+  },
+  "eligibility_rules": {
+    "gender": "female",
+    "min_age": 22,
+    "max_age": 42,
+    "min_height_cm": 150,
+    "max_weight_kg": 70,
+    "tattoo_allowed": false,
+    "experience_accepted": ["Non (Belum pernah ke luar negeri)", "Ex (Sudah pernah bekerja di luar negeri)"]
+  },
+  "required_documents": [
+    "KTP",
+    "Kartu Keluarga (KK)",
+    "Akta Kelahiran",
+    "BPJS Kesehatan",
+    "Ijazah",
+    "Buku Nikah (jika sudah menikah)",
+    "Surat Izin Keluarga (dari suami / orang tua)"
+  ],
+  "countries": {
+    "malaysia": {
+      "name": "Malaysia",
+      "flag": "🇲🇾",
+      "salary": "RM 1.800 / bulan",
+      "deduction": "TANPA POTONGAN GAJI sama sekali",
+      "loan_options": "Tidak ada skema pinjaman khusus (karena tanpa potongan gaji)",
+      "highlight": "Cocok untuk yang ingin langsung menerima gaji utuh tanpa potongan sejak bulan pertama."
+    },
+    "singapura": {
+      "name": "Singapura",
+      "flag": "🇸🇬",
+      "salary": "Gaji pokok SGD 550 + bonus dari majikan SGD 84 (total SGD 634 / bulan)",
+      "deduction": "Potongan 6 bulan x SGD 550 (bonus SGD 84 dari majikan tetap diterima sesuai ketentuan)",
+      "loan_options": "Tidak tercantum opsi pinjaman uang saku di skema saat ini",
+      "highlight": "Dekat dengan Indonesia, gaji stabil + ada bonus dari majikan."
+    },
+    "taiwan": {
+      "name": "Taiwan",
+      "flag": "🇹🇼",
+      "salary": "NT$ 20.000 / bulan",
+      "deduction": "Pinjaman Rp 3 juta: potongan NT$ 13.271 x 5 bulan (masih terima sisa gaji bersih per bulan) | Pinjaman Rp 5 juta: potongan NT$ 14.669 x 5 bulan",
+      "loan_options": "Tersedia pinjaman Rp 3 juta atau Rp 5 juta (cair setelah dokumen lengkap, medical fit, dan stay di LPK)",
+      "highlight": "Gaji tinggi, selama masa potongan tetap menerima sisa gaji bersih setiap bulan, dan tersedia uang saku/pinjaman Rp 3-5 juta untuk keluarga."
+    },
+    "hongkong": {
+      "name": "Hong Kong",
+      "flag": "🇭🇰",
+      "salary": "HKD 5.100 / bulan",
+      "deduction": "Tanpa pinjaman: potongan HKD 2.939 x 4 bulan | Pinjaman Rp 3 juta: potongan HKD 3.529 x 4 bulan | Pinjaman Rp 5 juta: potongan HKD 3.892 x 4 bulan",
+      "loan_options": "Bisa tanpa pinjaman, atau ambil pinjaman Rp 3 juta / Rp 5 juta (cair setelah dokumen lengkap, medical fit, dan stay di LPK)",
+      "highlight": "Gaji paling tinggi, masa potongan hanya 4 bulan, dan setiap bulan tetap menerima sisa gaji bersih."
+    }
+  },
+  "escalation_rules": {
+    "admin_vc_available_now": true,
+    "family_vc_policy": "Admin resmi Sindu Corporation BISA menerima Video Call (VC) / telepon langsung bersama suami atau orang tua calon CPMI untuk menjelaskan proses resmi, legalitas PT. Jafa Indo Corpora, dan menjawab semua kekhawatiran keluarga agar tenang.",
+    "escalate_triggers": [
+      "CPMI atau keluarga (suami/orang tua) bersedia Video Call (VC) langsung dengan admin untuk meyakinkan izin keluarga",
+      "CPMI sudah lolos screening, dokumen lengkap, dan siap jadwal MCU / keberangkatan ke Wonosobo",
+      "CPMI mengirim foto dokumen atau hasil MCU untuk diverifikasi",
+      "CPMI menanyakan hal teknis/kasus khusus di luar Knowledge Base (misal: KTP/KK beda nama, paspor lama hilang, riwayat medis tertentu)",
+      "CPMI meminta berbicara langsung dengan admin manusia atau menunjukkan ketidakpuasan/keluhan"
+    ]
+  }
+}
