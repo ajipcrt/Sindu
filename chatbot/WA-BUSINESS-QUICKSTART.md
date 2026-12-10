@@ -120,6 +120,7 @@ Kami dari *Sindu Corporation*, mitra/sponsor resmi *PT. Jafa Indo Corpora (JIC) 
 • Berdiri sejak *1998* (28 tahun) & sudah memberangkatkan *88.498+ PMI* secara resmi
 • Tersertifikasi *ISO 9001*, anggota *ASPATKI*, dilindungi *BPJS Ketenagakerjaan*, & mitra resmi *BNI*
 • Website Resmi PT Induk: https://jafaindocorpora.com/
+• 🎬 Video Tur Asli Kantor, Asrama & Kelas JIC Wonosobo: https://ajipcrt.github.io/Sindu/#galeri-lpk
 
 ✅ *BIAYA & KEAMANAN:*
 • Pendaftaran, pelatihan (2–3 bln), asrama, & makan *100% GRATIS*
