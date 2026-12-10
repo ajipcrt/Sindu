@@ -104,7 +104,7 @@ export async function handleIncomingMessage(
       intent: 'document_received',
     });
     saveLead(lead);
-    return { reply, lead };
+    return { reply, bubbles: [reply], lead };
   }
 
   const prevFamilyStatus = lead.profile.familyPermission;
@@ -122,12 +122,15 @@ export async function handleIncomingMessage(
     extraMessages.push(buildFamilyTrustPackage());
   }
 
-  lead.messages.push({
-    role: 'assistant',
-    content: aiResult.reply,
-    timestamp: new Date().toISOString(),
-    intent: aiResult.updates.intent,
-  });
+  const bubbles = aiResult.bubbles?.length ? aiResult.bubbles : [aiResult.reply];
+  for (const b of bubbles) {
+    lead.messages.push({
+      role: 'assistant',
+      content: b,
+      timestamp: new Date().toISOString(),
+      intent: aiResult.updates.intent,
+    });
+  }
 
   for (const extra of extraMessages) {
     lead.messages.push({
@@ -139,7 +142,7 @@ export async function handleIncomingMessage(
   }
 
   saveLead(lead);
-  return { reply: aiResult.reply, lead, extraMessages };
+  return { reply: aiResult.reply, bubbles, lead, extraMessages };
 }
 
 /**

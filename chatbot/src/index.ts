@@ -3,7 +3,11 @@ import { config } from './config';
 import { handleIncomingMessage, runDueFamilyFollowUps } from './engine';
 import { getLead, listLeads, resetLead, saveLead } from './store';
 import { buildAdminHandoffSummary } from './screening';
-import { markMessageAsRead, sendWhatsAppText, verifyWebhookSignature } from './whatsapp';
+import {
+  markMessageAsRead,
+  sendHumanLikeBubbles,
+  verifyWebhookSignature,
+} from './whatsapp';
 import { renderDashboardHtml, renderSimulatorHtml } from './dashboard';
 
 const app = express();
@@ -104,12 +108,8 @@ app.post('/webhook', async (req: Request, res: Response) => {
           });
           if (!result) continue;
 
-          await sendWhatsAppText(from, result.reply);
-          if (result.extraMessages?.length) {
-            for (const extra of result.extraMessages) {
-              await sendWhatsAppText(from, extra);
-            }
-          }
+          const outgoing = [...(result.bubbles || [result.reply]), ...(result.extraMessages || [])];
+          await sendHumanLikeBubbles(from, outgoing);
         }
       }
     }

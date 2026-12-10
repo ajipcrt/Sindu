@@ -53,6 +53,24 @@ export async function sendWhatsAppText(to: string, body: string): Promise<boolea
   return true;
 }
 
+export function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Mengirim multi-bubble layaknya manusia mengetik di WhatsApp (dengan jeda alami 1.2 - 2.4 detik)
+ */
+export async function sendHumanLikeBubbles(to: string, messages: string[]): Promise<void> {
+  for (let i = 0; i < messages.length; i++) {
+    const msg = messages[i].trim();
+    if (!msg) continue;
+    // Natural human reading/typing delay (1.2s - 2.4s proportional to message length)
+    const delayMs = Math.min(2400, Math.max(1100, Math.round(msg.length * 14)));
+    await sleep(delayMs);
+    await sendWhatsAppText(to, msg);
+  }
+}
+
 export async function markMessageAsRead(messageId: string): Promise<void> {
   const { accessToken, phoneNumberId, apiVersion } = config.whatsapp;
   if (!accessToken || !phoneNumberId || !messageId) return;

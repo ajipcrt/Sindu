@@ -5,11 +5,14 @@ import { detectRegionType, evaluateEligibility } from './screening';
 
 export interface LLMResult {
   reply: string;
+  bubbles: string[];
   updates: ExtractedUpdates;
   mode: 'gemini' | 'openai' | 'offline-fallback';
 }
 
-function safeParseJson(raw: string): { reply: string; updates: ExtractedUpdates } | null {
+function safeParseJson(
+  raw: string
+): { reply: string; bubbles: string[]; updates: ExtractedUpdates } | null {
   try {
     const cleaned = raw
       .trim()
@@ -18,8 +21,19 @@ function safeParseJson(raw: string): { reply: string; updates: ExtractedUpdates 
       .replace(/```$/i, '')
       .trim();
     const parsed = JSON.parse(cleaned);
-    if (typeof parsed.reply === 'string' && parsed.updates && typeof parsed.updates === 'object') {
-      return parsed;
+    if (parsed.updates && typeof parsed.updates === 'object') {
+      const bubbles: string[] = Array.isArray(parsed.bubbles)
+        ? parsed.bubbles.filter((b: unknown) => typeof b === 'string' && b.trim().length > 0)
+        : typeof parsed.reply === 'string' && parsed.reply.trim()
+          ? [parsed.reply.trim()]
+          : [];
+      if (bubbles.length > 0) {
+        const reply =
+          typeof parsed.reply === 'string' && parsed.reply.trim()
+            ? parsed.reply.trim()
+            : bubbles.join('\n\n');
+        return { reply, bubbles, updates: parsed.updates };
+      }
     }
     return null;
   } catch {
@@ -222,42 +236,37 @@ function runOfflineFallback(lead: LeadRecord, latestUserText: string): LLMResult
 
   const evalRes = evaluateEligibility(mergedProfile);
 
+  const pack = (bubbles: string[]): LLMResult => ({
+    mode: 'offline-fallback',
+    updates,
+    bubbles,
+    reply: bubbles.join('\n\n'),
+  });
+
   if (evalRes.isDisqualified) {
     updates.intent = 'share_biodata';
-    return {
-      mode: 'offline-fallback',
-      updates,
-      reply: [
-        `Terima kasih banyak sudah jujur berbagi datanya ya Kak 🙏`,
-        `Mohon maaf sekali, untuk persyaratan resmi penempatan ART luar negeri di PT. Jafa Indo Corpora saat ini belum bisa kami proses karena:\n• ${evalRes.disqualifyReasons.join('\n• ')}`,
-        `Ketentuan ini aturan langsung dari agensi & negara tujuan ya Kak, jadi saya sampaikan jujur dari awal supaya tidak buang waktu Kakak. Semoga dilancarkan rezekinya di jalan terbaik lainnya ya Kak 😊`,
-      ].join('\n\n'),
-    };
+    return pack([
+      `Terima kasih banyak sudah jujur cerita datanya ya Kak 🤗🙏`,
+      `Mohon maaf sekali ya Kak, untuk persyaratan resmi penempatan ART luar negeri di PT. Jafa Indo Corpora saat ini belum bisa kami proses karena:\n• ${evalRes.disqualifyReasons.join('\n• ')}`,
+      `Ketentuan ini aturan langsung dari agensi & negara tujuan Kak, jadi saya sampaikan jujur dari awal supaya tidak buang waktu Kakak. Semoga dilancarkan rezekinya di jalan terbaik lainnya ya Kak 💛😊`,
+    ]);
   }
 
   if (updates.intent === 'family_objection') {
-    return {
-      mode: 'offline-fallback',
-      updates,
-      reply: [
-        `Wajar banget kok Kak kalau suami atau orang tua masih khawatir — justru itu tandanya keluarga sayang dan ingin Kakak benar-benar aman 😊`,
-        `Makanya saya sampaikan di awal: kita di bawah naungan resmi *PT. Jafa Indo Corpora* (aktif di SISKOP2MI/BP2MI, berdiri sejak 1998, peraih *Juara 1 P3MI Terbaik 2023 dari Menteri Ketenagakerjaan RI*, sudah berangkatkan 88.498+ PMI) dan proses di awal *100% GRATIS* tanpa biaya pendaftaran.`,
-        `Selain saya kirimkan *Paket Info Resmi untuk Keluarga* di bawah ini, *Admin resmi Sindu juga siap Video Call (VC) langsung dengan suami atau orang tua Kakak* supaya keluarga bisa ngobrol & tanya langsung sampai benar-benar tenang 🙏 Kira-kira keluarga lebih nyaman baca infonya dulu atau mau sekalian atur jadwal VC santai Kak?`,
-      ].join('\n\n'),
-    };
+    return pack([
+      `Aduh paham banget kok Kak perasaannya 🤗 Wajar banget suami atau orang tua masih khawatir — justru itu tanda sayang biar Kakak benar-benar aman.`,
+      `Makanya saya sampaikan di awal: kita di bawah naungan resmi *PT. Jafa Indo Corpora* (aktif di SISKOP2MI/BP2MI, berdiri sejak 1998, peraih *Juara 1 P3MI Terbaik 2023 dari Menteri Ketenagakerjaan RI*, sudah berangkatkan 88.498+ PMI) dan proses di awal *100% GRATIS* tanpa biaya pendaftaran ✨`,
+      `Selain saya kirimkan *Paket Info Resmi untuk Keluarga* di bawah ini, *Admin resmi Sindu juga siap Video Call (VC) langsung 📹 dengan suami atau orang tua Kakak* supaya keluarga bisa ngobrol & tanya langsung sampai benar-benar tenang 🙏 Kira-kira keluarga lebih nyaman baca infonya dulu atau mau sekalian atur jadwal VC santai Kak?`,
+    ]);
   }
 
   if (lead.messages.length <= 1) {
     updates.intent = 'greeting';
-    return {
-      mode: 'offline-fallback',
-      updates,
-      reply: [
-        `Halo Kak, salam kenal! 😊 Saya Sindy dari *Sindu Corporation*, mitra resmi *PT. Jafa Indo Corpora Cabang Wonosobo* (peraih P3MI Terbaik 1 Kemnaker RI 2023).`,
-        `Betul Kak, pendaftaran kerja ART luar negeri khusus perempuan ini *100% GRATIS tanpa biaya di awal* — termasuk asrama & makan di LPK juga gratis.`,
-        `Boleh tahu dulu Kak, rencananya minat ke negara mana ya (*Malaysia, Singapura, Taiwan, atau Hong Kong*) dan sekarang domisili di kota mana? 🙏`,
-      ].join('\n\n'),
-    };
+    return pack([
+      `Halo Kak, salam kenal ya! 😊 Saya Sindy dari *Sindu Corporation*, mitra resmi *PT. Jafa Indo Corpora Cabang Wonosobo* (Juara 1 P3MI Terbaik Kemnaker RI 2023) ✨`,
+      `Betul Kak, program kerja resmi ART luar negeri khusus perempuan ini *100% GRATIS tanpa biaya di awal* (asrama & makan di LPK juga gratis!). Saat ini *⚡ PANGGILAN TERCEPAT* lagi kenceng di *🇲🇾 Malaysia* (tanpa potongan), *🇸🇬 Singapura*, dan *🇭🇰 Hong Kong* nih Kak!`,
+      `Boleh tahu dulu Kak, paling tertarik ke negara mana dan sekarang domisili di kota mana? 🥰🙏`,
+    ]);
   }
 
   if (lower.includes('gaji') || lower.includes('potong') || lower.includes('pinjaman') || updates.targetCountry) {
@@ -269,51 +278,42 @@ function runOfflineFallback(lead: LeadRecord, latestUserText: string): LLMResult
     if (c) {
       const regionNote =
         mergedProfile.regionType === 'LUAR_JAWA'
-          ? `\n\nKhusus dari Luar Jawa, nanti cukup MCU di daerah asal + bawa 7 berkas ke Wonosobo — *biaya MCU & transport ke Wonosobo DIGANTI saat sampai LPK* dan dijemput gratis di Wonosobo ya Kak ✅`
+          ? `Wah dari Luar Jawa ya Kak, semangat banget 💪 Tenang aja, khusus Luar Jawa cukup MCU di daerah asal + bawa 7 berkas ke Wonosobo — *biaya MCU & ongkos transport DIGANTI saat sampai LPK* dan kami jemput gratis di Wonosobo ✅`
           : '';
-      return {
-        mode: 'offline-fallback',
-        updates,
-        reply: [
-          `Pilihan bagus Kak! Ini info resmi & transparan untuk *${c.flag} ${c.name}*:\n• Gaji: *${c.salary}*\n• Potongan: *${c.deduction}*\n• Uang Saku / Pinjaman: ${c.loan_options}${regionNote}`,
-          `Biar saya bantu cek kelayakan syaratnya dulu ya Kak (cepat kok), boleh info *usia, tinggi badan, berat badan, dan apakah ada tato*? 🙏`,
-        ].join('\n\n'),
-      };
+      const fastBadge = c.is_fastest ? ` (${c.badge})` : '';
+      const bubbles = [
+        `Pilihan mantap banget Kak! ✨ Ini rincian resmi & jujur untuk *${c.flag} ${c.name}*${fastBadge}:\n• Gaji: *${c.salary}* (${c.estimated_idr})\n• Potongan: *${c.deduction}*\n• Pinjaman / Uang Saku: ${c.loan_options}`,
+      ];
+      if (regionNote) bubbles.push(regionNote);
+      bubbles.push(
+        `Biar saya bantu cek kelayakan syaratnya sebentar ya Kak (cepet kok 😊), boleh info *usia, tinggi badan, berat badan, dan apakah ada tato*? 🙏`
+      );
+      return pack(bubbles);
     }
 
-    return {
-      mode: 'offline-fallback',
-      updates,
-      reply: [
-        `Ini rincian gaji resmi 4 negara tujuan kita ya Kak (semua *GRATIS tanpa biaya pendaftaran di awal*):\n• 🇲🇾 *Malaysia*: RM 1.800/bln (*TANPA POTONGAN*)\n• 🇸🇬 *Singapura*: SGD 550 + bonus majikan SGD 84 (potong 6×550)\n• 🇹🇼 *Taiwan*: NT$ 20.000/bln (tersedia pinjaman 3 jt / 5 jt, potong 5 bln)\n• 🇭🇰 *Hong Kong*: HKD 5.100/bln (potong 4 bln, bisa tanpa pinjaman atau pinjaman 3 jt / 5 jt)\n\nCatatan: Pinjaman Rp 3–5 jt cair setelah dokumen lengkap, medical fit, dan sudah stay di LPK ya Kak.`,
-        `Dari 4 negara itu, Kakak paling tertarik yang mana dan domisili sekarang di mana? 😊`,
-      ].join('\n\n'),
-    };
+    return pack([
+      `Siap Kak! Ini rincian gaji resmi 4 negara tujuan kita (semua *GRATIS tanpa biaya di awal* ✨):\n\n⚡ *PANGGILAN TERCEPAT SAAT INI:*\n• 🇲🇾 *Malaysia*: RM 1.800/bln (±6,5–7 jt) — *TANPA POTONGAN!* 🔥\n• 🇸🇬 *Singapura*: SGD 550 + bonus majikan SGD 84 (±7,5–8 jt) — potong 6×550\n• 🇭🇰 *Hong Kong*: HKD 5.100/bln (±10–10,5 jt) — potong 4 bln saja, bisa tanpa pinjaman atau pinjaman 3–5 jt\n\n🌏 *Tersedia Juga:*\n• 🇹🇼 *Taiwan*: NT$ 20.000/bln (±9,8–10,2 jt) — tersedia pinjaman 3–5 jt, potong 5 bln\n\n💡 *Catatan:* Pinjaman Rp 3–5 jt cair setelah berkas lengkap, medical FIT, & sudah stay di LPK ya Kak.`,
+      `Dari pilihan di atas (terutama yang panggilan tercepat 🇲🇾🇸🇬🇭🇰), Kakak paling sreg yang mana dan domisili sekarang di mana? 😊`,
+    ]);
   }
 
   if (evalRes.isScreeningComplete) {
     updates.intent = 'ready_to_proceed';
     const regionStep =
       mergedProfile.regionType === 'LUAR_JAWA'
-        ? `Karena Kakak dari *Luar Jawa*, langkah berikutnya:\n1️⃣ Lakukan *MCU* di daerah asal\n2️⃣ Siapkan 7 berkas wajib (KTP, KK, Akta Lahir, BPJS Kesehatan, Ijazah, Buku Nikah jika menikah, Surat Izin Keluarga)\n3️⃣ Berangkat ke Wonosobo (kami *jemput GRATIS* di Wonosobo, dan *biaya MCU + ongkos transport DIGANTI* saat sampai di LPK!)`
-        : `Langkah berikutnya:\n1️⃣ Siapkan 7 berkas wajib (KTP, KK, Akta Lahir, BPJS Kesehatan, Ijazah, Buku Nikah jika menikah, Surat Izin Keluarga)\n2️⃣ Jadwalkan kedatangan ke LPK PT. Jafa Indo Corpora Wonosobo (ada *penjemputan GRATIS* saat tiba di Wonosobo, asrama & makan gratis 2–3 bulan)`;
+        ? `Karena Kakak dari *Luar Jawa*, langkahnya gampang & tidak memberatkan Kak:\n1️⃣ Lakukan *MCU* dulu di daerah asal\n2️⃣ Siapkan 7 berkas wajib (KTP, KK, Akta Lahir, BPJS Kesehatan, Ijazah, Buku Nikah jika menikah, Surat Izin Keluarga)\n3️⃣ Berangkat ke Wonosobo — kami *jemput GRATIS* di Wonosobo, dan *biaya MCU + ongkos transport DIGANTI* saat sampai di LPK! ✨`
+        : `Langkah berikutnya simpel banget Kak:\n1️⃣ Siapkan 7 berkas wajib (KTP, KK, Akta Lahir, BPJS Kesehatan, Ijazah, Buku Nikah jika menikah, Surat Izin Keluarga)\n2️⃣ Jadwalkan kedatangan ke LPK PT. Jafa Indo Corpora Wonosobo (ada *jemput GRATIS* di Wonosobo, asrama & makan gratis 2–3 bulan) ✨`;
 
-    return {
-      mode: 'offline-fallback',
-      updates,
-      reply: [
-        `Alhamdulillah Kak, data fisiknya *LOLOS SYARAT RESMI* semua! ✅`,
-        regionStep,
-        `Dari 7 berkas tersebut, apakah sudah lengkap semua atau ada yang masih proses (misalnya Surat Izin Keluarga)? 🙏`,
-      ].join('\n\n'),
-    };
+    return pack([
+      `Alhamdulillah Kak, data fisiknya *LOLOS SYARAT RESMI* semua! 🎉💪`,
+      regionStep,
+      `Dari 7 berkas itu, apakah sudah lengkap semua atau ada yang masih proses (misalnya Surat Izin Keluarga)? Cerita aja ya Kak biar saya bantu 🙏😊`,
+    ]);
   }
 
-  return {
-    mode: 'offline-fallback',
-    updates,
-    reply: `Terima kasih infonya Kak 😊 Biar saya bantu cek kelayakan syarat resminya sampai tuntas, boleh dibantu info yang belum lengkap ini ya: *${evalRes.missingFields.slice(0, 3).join(', ')}*? 🙏`,
-  };
+  return pack([
+    `Makasih infonya ya Kak 😊 Biar saya bantu cek kelayakan syarat resminya sampai beres, boleh dibantu info *${evalRes.missingFields.slice(0, 3).join(', ')}* dulu Kak? 🙏`,
+  ]);
 }
 
 export async function generateAIReply(lead: LeadRecord, latestUserText: string): Promise<LLMResult> {

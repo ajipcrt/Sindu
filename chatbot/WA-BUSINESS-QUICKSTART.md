@@ -9,14 +9,14 @@ Panduan ini dirancang khusus untuk dipasang langsung di aplikasi **WhatsApp Busi
 > **Kenapa diganti?** Tidak lagi menembak 9 baris biodata di awal, langsung bangun *trust* (resmi Kemnaker RI + 100% gratis) lalu tanya 2 hal ringan saja.
 
 ```text
-Halo Kak, salam kenal! 😊
-Terima kasih sudah menghubungi *Sindu Corporation*, mitra resmi *PT. Jafa Indo Corpora Cabang Wonosobo* (peraih P3MI Terbaik 1 Kemnaker RI 2023).
+Halo Kak, salam kenal ya! 😊
+Saya Sindy dari *Sindu Corporation*, mitra resmi *PT. Jafa Indo Corpora Cabang Wonosobo* (Juara 1 P3MI Terbaik Kemnaker RI 2023) ✨
 
-Betul Kak, peluang kerja ART luar negeri khusus perempuan (usia 22–42 th) ini *100% GRATIS tanpa biaya pendaftaran di awal* — termasuk asrama & makan di LPK gratis ✅
+Betul Kak, peluang kerja resmi ART luar negeri khusus perempuan (22–42 th) ini *100% GRATIS tanpa biaya di awal* — asrama & makan di LPK juga gratis! Saat ini *⚡ PANGGILAN TERCEPAT* lagi kenceng di *🇲🇾 Malaysia* (tanpa potongan), *🇸🇬 Singapura*, dan *🇭🇰 Hong Kong* nih Kak!
 
 Biar saya kirimkan info yang paling pas, boleh tahu dulu Kak:
-1️⃣ Minat ke negara mana? (*Malaysia / Singapura / Taiwan / Hong Kong*)
-2️⃣ Sekarang domisili di kota mana? 🙏
+1️⃣ Minat ke negara mana? (*Malaysia / Singapura / Hong Kong / Taiwan*)
+2️⃣ Sekarang domisili di kota mana? 🥰🙏
 ```
 
 ---
@@ -26,32 +26,34 @@ Biar saya kirimkan info yang paling pas, boleh tahu dulu Kak:
 
 ### `/gaji` — Skema Gaji & Potongan Terbaru (Jujur & Transparan)
 ```text
-Ini rincian gaji & skema resmi 4 negara tujuan ya Kak (semua *GRATIS tanpa biaya di awal*):
+Siap Kak! Ini rincian gaji resmi 4 negara tujuan kita ya (semua *GRATIS tanpa biaya di awal* ✨):
 
-🇲🇾 *MALAYSIA*
-• Gaji: *RM 1.800 / bulan*
+⚡ *PRIORITAS PANGGILAN TERCEPAT SAAT INI:*
+
+🇲🇾 *MALAYSIA* *(Panggilan Tercepat & Tanpa Potongan!)*
+• Gaji: *RM 1.800 / bln* (± Rp 6,5–7 jt)
 • Potongan: *TANPA POTONGAN GAJI* (langsung terima utuh!)
 
-🇸🇬 *SINGAPURA*
-• Gaji: *SGD 550 + bonus majikan SGD 84* (total SGD 634 / bln)
+🇸🇬 *SINGAPURA* *(Panggilan Tercepat & Dekat Indonesia)*
+• Gaji: *SGD 550 + bonus majikan SGD 84* (± Rp 7,5–8 jt)
 • Potongan: *6 × SGD 550*
 
-🇹🇼 *TAIWAN*
-• Gaji: *NT$ 20.000 / bulan*
-• Pinjaman Rp 3 jt → potong *NT$ 13.271 × 5 bln*
-• Pinjaman Rp 5 jt → potong *NT$ 14.669 × 5 bln*
-*(Selama masa potong gaji tetap terima sisa gaji bersih tiap bulan!)*
-
-🇭🇰 *HONG KONG*
-• Gaji: *HKD 5.100 / bulan*
+🇭🇰 *HONG KONG* *(Panggilan Tercepat & Gaji Tertinggi!)*
+• Gaji: *HKD 5.100 / bln* (± Rp 10–10,5 jt)
 • Tanpa pinjaman → potong *HKD 2.939 × 4 bln*
 • Pinjaman Rp 3 jt → potong *HKD 3.529 × 4 bln*
 • Pinjaman Rp 5 jt → potong *HKD 3.892 × 4 bln*
-*(Potongan hanya 4 bulan & tiap bulan tetap terima sisa gaji bersih!)*
+*(Potongan cuma 4 bulan & tiap bulan tetap terima sisa gaji bersih!)*
 
-💡 *Info Pinjaman / Uang Saku Rp 3–5 Juta:* Cair setelah dokumen lengkap, medical FIT, dan sudah masuk (stay) di LPK.
+🌏 *TERSEDIA JUGA:*
+🇹🇼 *TAIWAN*
+• Gaji: *NT$ 20.000 / bln* (± Rp 9,8–10,2 jt)
+• Pinjaman Rp 3 jt → potong *NT$ 13.271 × 5 bln*
+• Pinjaman Rp 5 jt → potong *NT$ 14.669 × 5 bln*
 
-Dari 4 negara itu, Kakak paling cocok yang mana? Biar saya bantu cek kelayakan syaratnya ya 😊
+💡 *Info Pinjaman Rp 3–5 Juta:* Cair setelah berkas lengkap, medical FIT, & sudah masuk (stay) di LPK ya Kak.
+
+Dari pilihan di atas (terutama yang panggilan tercepat 🇲🇾🇸🇬🇭🇰), Kakak paling sreg yang mana? Biar saya bantu cek kelayakan syaratnya sebentar ya 😊🙏
 ```
 
 ### `/cek` — Screening Ringan (Ganti Form 9 Baris yang Bikin Ghosting!)

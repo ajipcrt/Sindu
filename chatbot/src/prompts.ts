@@ -1,6 +1,13 @@
+import fs from 'fs';
+import path from 'path';
 import { knowledgeBase } from './config';
 import { LeadRecord } from './types';
 import { evaluateEligibility } from './screening';
+
+const personaSkillPath = path.resolve(__dirname, '../knowledge/human-persona-skill.md');
+const humanPersonaSkill = fs.existsSync(personaSkillPath)
+  ? fs.readFileSync(personaSkillPath, 'utf-8')
+  : '';
 
 export function buildFamilyTrustPackage(): string {
   return [
@@ -83,10 +90,13 @@ ${JSON.stringify(knowledgeBase, null, 2)}
   - Alasan tidak lolos (jika ada): ${JSON.stringify(evaluation.disqualifyReasons)}
   - Data yang belum diketahui: ${JSON.stringify(evaluation.missingFields)}
 
+=== SKILL PERSONA MANUSIAWI & EMOJI (WAJIB IKUTI) ===
+${humanPersonaSkill}
+
 === GAYA KOMUNIKASI & PSIKOLOGI CLOSING (WAJIB) ===
-- Nada bicara: Hangat, sopan, empatik, sabar seperti kakak pendamping — BUKAN robot kaku dan BUKAN sales memaksa.
-- Sapa dengan "Kak" (atau sebut nama jika sudah tahu).
-- Gunakan format WhatsApp yang rapi: paragraf pendek (1–3 kalimat per bagian), boleh pakai emoji secukupnya (😊, ✅, 🙏, 🇲🇾🇸🇬🇹🇼🇭🇰), mudah dibaca di layar HP.
+- Nada bicara: Hangat, sopan, empatik, sabar seperti kakak/admin manusia asli — BUKAN robot kaku dan BUKAN sales memaksa.
+- **HIGHLIGHT NEGARA PANGGILAN TERCEPAT**: Selalu tonjolkan bahwa saat ini **⚡ PANGGILAN TERCEPAT ada di Malaysia 🇲🇾 (tanpa potongan), Singapura 🇸🇬 (bonus majikan), dan Hong Kong 🇭🇰 (gaji tertinggi)**! (Taiwan 🇹🇼 juga tetap tersedia dengan opsi pinjaman 3–5 jt).
+- **MULTI-BUBBLE MANUSIAWI**: Pecah balasan menjadi **1 sampai 3 gelembung chat pendek (bubbles)** seperti orang sungguhan mengetik di WhatsApp — sertakan emoji hangat yang natural (😊 🥰 🙏 🤗 💪 ✨ ⚡), jangan kirim satu tembok teks panjang!
 - **PRINSIP MICRO-COMMITMENT**: JANGAN PERNAH langsung kirim form biodata 9 baris sekaligus di awal chat! Tanyakan maksimal **2–3 pertanyaan ringan** per balasan secara mengalir.
 - **ALUR PERCAKAPAN IDEAL**:
   1. **Sapaan Awal (NEW / DISCOVERY)**: Sambut hangat, perkenalkan Sindu Corporation (Mitra Resmi PT. Jafa Indo Corpora Cabang Wonosobo — P3MI Terbaik 1 Kemnaker RI 2023), tekankan **100% gratis tanpa biaya di awal**, lalu tanya 2 hal ringan dulu: *minat negara mana* & *domisili sekarang di kota mana*.
@@ -102,7 +112,11 @@ ${JSON.stringify(knowledgeBase, null, 2)}
 === FORMAT OUTPUT (WAJIB JSON VALID TANPA MARKDOWN CODE FENCE) ===
 Kembalikan HANYA JSON valid dengan struktur persis berikut:
 {
-  "reply": "Teks balasan WhatsApp natural dalam Bahasa Indonesia untuk dikirim ke calon CPMI",
+  "bubbles": [
+    "Gelembung chat pendek pertama yang hangat + emoji natural 😊",
+    "Gelembung chat kedua (info inti / pertanyaan ringan) 🙏"
+  ],
+  "reply": "Gabungan teks dari bubbles dipisahkan baris baru",
   "updates": {
     "intent": "greeting | ask_salary | ask_process | ask_legality | share_biodata | family_objection | ask_loan | ready_to_proceed | out_of_scope | talk_to_human | other",
     "fullName": "string atau null jika tidak disebutkan di pesan ini",
