@@ -34,8 +34,8 @@
   "job_scope": {
     "position": "ART (Asisten Rumah Tangga / Domestic Worker / Caregiver / Babysitter)",
     "gender": "Khusus Perempuan (Wanita)",
-    "fastest_dispatch_countries": ["malaysia", "singapura", "hongkong"],
-    "fastest_dispatch_note": "Prioritas PANGGILAN TERCEPAT saat ini ada di Malaysia, Singapura, dan Hong Kong!",
+    "fastest_dispatch_countries": ["malaysia", "singapura"],
+    "fastest_dispatch_note": "Prioritas PANGGILAN TERCEPAT saat ini ada di Malaysia dan Singapura!",
     "process_fee": "GRATIS FULL — tidak ada biaya pendaftaran atau biaya di depan sama sekali",
     "training_duration": "Rata-rata 2 - 3 bulan di LPK Wonosobo",
     "lpk_facilities": "Asrama dan makan selama pelatihan di LPK GRATIS full",
@@ -88,13 +88,13 @@
     "hongkong": {
       "name": "Hong Kong",
       "flag": "🇭🇰",
-      "is_fastest": true,
-      "badge": "⚡ PANGGILAN TERCEPAT • GAJI TERTINGGI",
+      "is_fastest": false,
+      "badge": "🏆 GAJI TERTINGGI • POTONGAN 4 BULAN",
       "salary": "HKD 5.100 / bulan",
       "estimated_idr": "± Rp 10 – 10,5 juta / bulan (mengikuti kurs)",
       "deduction": "Tanpa pinjaman: potongan HKD 2.939 x 4 bulan | Pinjaman Rp 3 juta: potongan HKD 3.529 x 4 bulan | Pinjaman Rp 5 juta: potongan HKD 3.892 x 4 bulan",
       "loan_options": "Bisa tanpa pinjaman, atau ambil pinjaman Rp 3 juta / Rp 5 juta (cair setelah dokumen lengkap, medical fit, dan stay di LPK)",
-      "highlight": "Panggilan cepat dengan gaji tertinggi, masa potongan hanya 4 bulan & tiap bulan tetap terima sisa gaji bersih."
+      "highlight": "Gaji paling tinggi, masa potongan hanya 4 bulan & tiap bulan tetap terima sisa gaji bersih."
     },
     "taiwan": {
       "name": "Taiwan",

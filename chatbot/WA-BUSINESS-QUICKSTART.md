@@ -12,7 +12,7 @@ Panduan ini dirancang khusus untuk dipasang langsung di aplikasi **WhatsApp Busi
 Halo Kak, salam kenal ya! 😊
 Saya Sindy dari *Sindu Corporation*, mitra resmi *PT. Jafa Indo Corpora Cabang Wonosobo* (Juara 1 P3MI Terbaik Kemnaker RI 2023) ✨
 
-Betul Kak, peluang kerja resmi ART luar negeri khusus perempuan (22–42 th) ini *100% GRATIS tanpa biaya di awal* — asrama & makan di LPK juga gratis! Saat ini *⚡ PANGGILAN TERCEPAT* lagi kenceng di *🇲🇾 Malaysia* (tanpa potongan), *🇸🇬 Singapura*, dan *🇭🇰 Hong Kong* nih Kak!
+Betul Kak, peluang kerja resmi ART luar negeri khusus perempuan (22–42 th) ini *100% GRATIS tanpa biaya di awal* — asrama & makan di LPK juga gratis! Saat ini *⚡ PANGGILAN TERCEPAT* ada di *🇲🇾 Malaysia* (tanpa potongan) dan *🇸🇬 Singapura* — tersedia juga *🇭🇰 Hong Kong* & *🇹🇼 Taiwan*!
 
 Biar saya kirimkan info yang paling pas, boleh tahu dulu Kak:
 1️⃣ Minat ke negara mana? (*Malaysia / Singapura / Hong Kong / Taiwan*)
@@ -38,14 +38,14 @@ Siap Kak! Ini rincian gaji resmi 4 negara tujuan kita ya (semua *GRATIS tanpa bi
 • Gaji: *SGD 550 + bonus majikan SGD 84* (± Rp 7,5–8 jt)
 • Potongan: *6 × SGD 550*
 
-🇭🇰 *HONG KONG* *(Panggilan Tercepat & Gaji Tertinggi!)*
+🏆 *GAJI TINGGI & OPSI PINJAMAN 3–5 JUTA:*
+🇭🇰 *HONG KONG* *(Gaji Tertinggi!)*
 • Gaji: *HKD 5.100 / bln* (± Rp 10–10,5 jt)
 • Tanpa pinjaman → potong *HKD 2.939 × 4 bln*
 • Pinjaman Rp 3 jt → potong *HKD 3.529 × 4 bln*
 • Pinjaman Rp 5 jt → potong *HKD 3.892 × 4 bln*
 *(Potongan cuma 4 bulan & tiap bulan tetap terima sisa gaji bersih!)*
 
-🌏 *TERSEDIA JUGA:*
 🇹🇼 *TAIWAN*
 • Gaji: *NT$ 20.000 / bln* (± Rp 9,8–10,2 jt)
 • Pinjaman Rp 3 jt → potong *NT$ 13.271 × 5 bln*
@@ -53,7 +53,7 @@ Siap Kak! Ini rincian gaji resmi 4 negara tujuan kita ya (semua *GRATIS tanpa bi
 
 💡 *Info Pinjaman Rp 3–5 Juta:* Cair setelah berkas lengkap, medical FIT, & sudah masuk (stay) di LPK ya Kak.
 
-Dari pilihan di atas (terutama yang panggilan tercepat 🇲🇾🇸🇬🇭🇰), Kakak paling sreg yang mana? Biar saya bantu cek kelayakan syaratnya sebentar ya 😊🙏
+Dari pilihan di atas (panggilan tercepat 🇲🇾🇸🇬 atau gaji tinggi 🇭🇰🇹🇼), Kakak paling sreg yang mana? Biar saya bantu cek kelayakan syaratnya sebentar ya 😊🙏
 ```
 
 ### `/cek` — Screening Ringan (Ganti Form 9 Baris yang Bikin Ghosting!)

@@ -8,6 +8,7 @@ export type LeadStage =
   | 'QUALIFIED'
   | 'READY_MCU'
   | 'READY_WONOSOBO'
+  | 'CLOSED_LPK'
   | 'DISQUALIFIED'
   | 'ESCALATED';
 
@@ -45,6 +46,8 @@ export interface LeadRecord {
   stage: LeadStage;
   aiPaused: boolean;
   escalatedReason?: string;
+  vcSchedule?: string;
+  adminNotes?: string;
   profile: LeadProfile;
   messages: ChatMessage[];
   lastIntent?: string;
