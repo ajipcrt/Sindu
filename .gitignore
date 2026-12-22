@@ -14,6 +14,10 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+API KEY.txt
+*API*KEY*
+*secret*
+*token*
 
 # Customer / CPMI Lead Data (Privasi — jangan pernah dipublish!)
 chatbot/data/
