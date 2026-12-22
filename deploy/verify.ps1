@@ -43,7 +43,7 @@ try {
     }
   }
 
-  # Scan hanya folder proyek aktif (hindari traversal ke folder skill/ & node_modules/ yang masif)
+  # Scan hanya folder proyek aktif + root .txt (hindari traversal ke folder skill/ & node_modules/)
   $secretPatterns = @('AIzaSy[0-9A-Za-z_-]{20,}', 'sk-[0-9A-Za-z]{20,}', 'EAA[0-9A-Za-z]{30,}')
   $scanDirs = @('ads', 'branding', 'chatbot\src', 'chatbot\knowledge', 'deploy', 'website', '.github') |
     ForEach-Object { Join-Path $RootDir $_ } |
@@ -52,6 +52,8 @@ try {
   foreach ($d in $scanDirs) {
     $codeFiles += Get-ChildItem -Path $d -Recurse -File -Include *.ts,*.js,*.cjs,*.json,*.html,*.md,*.yml,*.ps1,*.sh -ErrorAction SilentlyContinue
   }
+  $codeFiles += Get-ChildItem -Path $RootDir -File -Include *.txt -ErrorAction SilentlyContinue |
+    Where-Object { (git ls-files $_.Name) }
 
   foreach ($cf in $codeFiles) {
     $content = Get-Content -Path $cf.FullName -Raw -ErrorAction SilentlyContinue
